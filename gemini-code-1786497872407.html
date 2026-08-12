@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 6 HSIE: History & Origins of Bali Interactive Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        bali: {
+                            gold: '#D97706',
+                            red: '#991B1B',
+                            teal: '#0D9488',
+                            emerald: '#059669',
+                            dark: '#1E1B18',
+                            sand: '#FAF8F5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .card-flip {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-flip.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        .tree-bg {
+            background-image: radial-gradient(#0d9488 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/40 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-red-900 via-amber-800 to-teal-800 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-400 text-red-950 p-2.5 rounded-2xl shadow font-black text-xl flex items-center justify-center w-11 h-11 border border-amber-300">
+                    🌺
+                </div>
+                <div>
+                    <h1 class="font-serif font-extrabold text-lg sm:text-xl tracking-tight leading-tight">Grade 6 HSIE: History & Origins of Bali[cite: 1]</h1>
+                    <div class="flex items-center gap-2 text-xs text-amber-200">
+                        <span class="bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/30 font-semibold">NSW Syllabus: HT3-1 • HT3-3 • HT3-5[cite: 1]</span>
+                        <span>• Term 1 Week 4[cite: 1]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Score Badge & Reset -->
+            <div class="flex items-center gap-4">
+                <div class="bg-black/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-300 text-sm"></i>
+                    <span class="text-xs uppercase font-extrabold tracking-wider text-amber-100">Explorer Score:</span>
+                    <span id="global-score" class="font-black text-xl text-amber-300">0</span>
+                </div>
+                <button onclick="resetAllProgress()" class="bg-red-900/80 hover:bg-red-950 text-amber-100 text-xs px-3 py-1.5 rounded-xl transition border border-amber-400/30 flex items-center gap-1.5 font-bold">
+                    <i class="fa-solid fa-rotate-right"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <nav class="bg-black/30 backdrop-blur-md border-t border-white/10 px-4 sm:px-8">
+            <div class="max-w-7xl mx-auto flex space-x-2 sm:space-x-4 overflow-x-auto py-2" id="nav-tabs">
+                <!-- Navigation tabs populated dynamically -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        
+        <!-- Section Progress & Intro Banner -->
+        <div id="section-header" class="mb-8 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-amber-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <span id="section-badge" class="inline-block bg-teal-100 text-teal-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-teal-200">Section 1</span>
+                <h2 id="section-title" class="text-2xl sm:text-3xl font-serif font-extrabold text-slate-800">Section Title Loading...</h2>
+                <p id="section-description" class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl">Section description...</p>
+            </div>
+            <!-- Section Progress Bar -->
+            <div class="w-full md:w-64 bg-amber-50 p-4 rounded-2xl border border-amber-200 shadow-inner">
+                <div class="flex justify-between items-center text-xs font-extrabold text-slate-700 mb-2">
+                    <span>Module Completion</span>
+                    <span id="section-progress-text">0/3 Activities</span>
+                </div>
+                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div id="section-progress-bar" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activities Container -->
+        <div id="activities-container" class="space-y-12">
+            <!-- Dynamic activities rendered here -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12 text-center text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-left">
+                <p class="font-bold text-slate-200">Grade 6 HSIE Curriculum Companion: History and Origins of Bali[cite: 1]</p>
+                <p class="text-xs text-slate-500">Aligned with NSW Learning Standards HT3-1, HT3-3, and HT3-5[cite: 1]</p>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-xl text-amber-400 font-bold border border-slate-700">
+                <i class="fa-solid fa-compass text-lg"></i> EdTech Design Specialist Interactive Suite
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Completion Modal -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center transform transition-all scale-95 opacity-0 border-2 border-amber-300" id="modal-box">
+            <div id="modal-icon" class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 shadow-inner">
+                🏆
+            </div>
+            <h3 id="modal-title" class="text-2xl font-serif font-extrabold text-slate-900 mb-2">Splendid Work!</h3>
+            <p id="modal-message" class="text-slate-600 text-sm mb-6 leading-relaxed">You completed all activities in this module!</p>
+            <button onclick="closeModal()" class="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition transform active:scale-95">
+                Continue Exploring
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DATA & APP LOGIC -->
+    <script>
+        /**
+         * LESSON PLAN DATA STORE
+         * Based on Grade 6 HSIE Lesson Plan: History and Origins of Bali[cite: 1]
+         */
+        const BALI_LESSON_DATA = [
+            {
+                id: "sec_warmup",
+                badge: "Section 1 • Warm Up (5 mins)",
+                title: "Starter Activity: Locating Bali & Geography Explorer[cite: 1]",
+                description: "Explore the map of Indonesia, highlight Bali's location, and identify its significance as a unique cultural hub[cite: 1].",
+                activities: [
+                    {
+                        id: "warmup_act1",
+                        title: "Activity 1.1: Map Spotter — Where is Bali?[cite: 1]",
+                        type: "map_quiz",
+                        instruction: "Examine the map of the Indonesian archipelago and answer the geography questions[cite: 1].",
+                        image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
+                        questions: [
+                            {
+                                question: "Bali is an island province located in which Southeast Asian nation?[cite: 1]",
+                                options: ["Indonesia", "Philippines", "Thailand", "Malaysia"],
+                                answer: "Indonesia",
+                                fact: "Correct! Indonesia is an archipelago nation made up of over 17,000 islands, with Bali located east of Java[cite: 1]."
+                            },
+                            {
+                                question: "Which major island lies directly to the WEST of Bali across the narrow Bali Strait?[cite: 1]",
+                                options: ["Java", "Sumatra", "Borneo", "Lombok"],
+                                answer: "Java",
+                                fact: "Spot on! Java lies to the west, from where historical influences like the Majapahit Empire spread to Bali[cite: 1]."
+                            },
+                            {
+                                question: "Why is Bali internationally famous beyond its geographic size?[cite: 1]",
+                                options: ["As a major cultural hub with unique Hindu traditions[cite: 1]", "As a cold desert region", "As the largest island in Asia", "As an industrial steel exporter"],
+                                answer: "As a major cultural hub with unique Hindu traditions[cite: 1]",
+                                fact: "Yes! Bali is world-renowned for its distinct art, architecture, music, dance, and spiritual culture[cite: 1]."
+                            }
+                        ]
+                    },
+                    {
+                        id: "warmup_act2",
+                        title: "Activity 1.2: Cultural Feature Matcher[cite: 1]",
+                        type: "matching",
+                        instruction: "Connect each iconic Balinese cultural landmark or tradition with its correct description[cite: 1].",
+                        pairs: [
+                            { id: "p1", term: "Pura Besakih", english: "The 'Mother Temple' located on Mount Agung[cite: 1]", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" },
+                            { id: "p2", term: "Subak System", english: "Ancient UNESCO wet-rice irrigation network[cite: 1]", image: "https://images.unsplash.com/photo-1511884642898-4c92249e20b6?auto=format&fit=crop&w=600&q=80" },
+                            { id: "p3", term: "Legong Dance", english: "Traditional Balinese royal dance with intricate hand gestures[cite: 1]", image: "https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=600&q=80" },
+                            { id: "p4", term: "Mount Agung", english: "Sacred active volcano and highest peak in Bali[cite: 1]", image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" }
+                        ]
+                    },
+                    {
+                        id: "warmup_act3",
+                        title: "Activity 1.3: Prior Knowledge Mind Map[cite: 1]",
+                        type: "brainstorm",
+                        instruction: "Select what you already know or have heard about Bali before diving into its deep history[cite: 1].",
+                        options: [
+                            { text: "Famous Hindu Temples & Shrines[cite: 1]", category: "Culture" },
+                            { text: "Volcanoes & Rice Terraces[cite: 1]", category: "Geography" },
+                            { text: "Traditional Gamelan Music[cite: 1]", category: "Arts" },
+                            { text: "Tropical Beaches & Coral Reefs[cite: 1]", category: "Tourism" },
+                            { text: "Royal Palaces & Kingdoms[cite: 1]", category: "History" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "sec_guided",
+                badge: "Section 2 • Guided Learning (15 mins)",
+                title: "Introduction to History & Interactive Timeline[cite: 1]",
+                description: "Trace Bali's historical journey from ancient migrations to present day[cite: 1]. Categorize events into Political, Cultural, or Natural Disasters[cite: 1].",
+                activities: [
+                    {
+                        id: "guided_act1",
+                        title: "Activity 2.1: Chronological Timeline Builder[cite: 1]",
+                        type: "timeline_sort",
+                        instruction: "Click on the historical events in the correct chronological order from 2000 BCE to Present Day to build the timeline line[cite: 1].",
+                        events: [
+                            { year: "2000 BCE", title: "Arrival of Austronesian People[cite: 1]", desc: "Migrating populations settle in Bali, introducing wet-rice farming, pottery, and early village structures[cite: 1]." },
+                            { year: "1st-5th Century", title: "Hinduism & Buddhism Introduced[cite: 1]", desc: "Indian traders and monks bring Hindu and Buddhist art, spiritual beliefs, and Sanskrit writing to Bali[cite: 1]." },
+                            { year: "1343 CE", title: "Integration into Majapahit Empire[cite: 1]", desc: "Prime Minister Gajah Mada conquers Bali, deepening Javanese-Hindu cultural and royal influences[cite: 1]." },
+                            { year: "16th Century", title: "Rise of Independent Kingdoms[cite: 1]", desc: "Fall of Majapahit in Java leads scholars, artists, and royalty to move to Bali, sparking a golden age of arts[cite: 1]." },
+                            { year: "1846-1908", title: "Dutch Colonization[cite: 1]", desc: "Dutch colonial forces gradually subjugate Balinese royal houses, culminating in royal ritual mass suicides (puputan)[cite: 1]." },
+                            { year: "1942-1945", title: "Japanese WWII Occupation[cite: 1]", desc: "Imperial Japanese forces occupy Bali during World War II, ending Dutch colonial rule[cite: 1]." },
+                            { year: "1949", title: "Part of Independent Indonesia[cite: 1]", desc: "Following the War of Independence, Bali officially becomes a province of the new Republic of Indonesia[cite: 1]." },
+                            { year: "1963", title: "Mount Agung Eruption[cite: 1]", desc: "A devastating volcanic eruption reshapes the island's landscape, agriculture, and economy[cite: 1]." },
+                            { year: "2002", title: "Bali Bombings[cite: 1]", desc: "Tragic terrorist attacks in Kuta impact international tourism and prompt major security reforms[cite: 1]." }
+                        ]
+                    },
+                    {
+                        id: "guided_act2",
+                        title: "Activity 2.2: Event Category Classifier[cite: 1]",
+                        type: "event_classifier",
+                        instruction: "In the lesson plan, students use colors or symbols to distinguish event types[cite: 1]. Classify each event correctly!",
+                        questions: [
+                            { event: "1st-5th Century: Introduction of Hinduism and Buddhism[cite: 1]", correct: "Cultural Event[cite: 1]", options: ["Cultural Event[cite: 1]", "Political / Military Event[cite: 1]", "Natural Disaster[cite: 1]"] },
+                            { event: "1343 CE: Conquest by the Majapahit Empire[cite: 1]", correct: "Political / Military Event[cite: 1]", options: ["Cultural Event[cite: 1]", "Political / Military Event[cite: 1]", "Natural Disaster[cite: 1]"] },
+                            { event: "1963: Catastrophic Eruption of Mount Agung[cite: 1]", correct: "Natural Disaster[cite: 1]", options: ["Cultural Event[cite: 1]", "Political / Military Event[cite: 1]", "Natural Disaster[cite: 1]"] },
+                            { event: "16th Century: Golden Era of Balinese Arts and Dance[cite: 1]", correct: "Cultural Event[cite: 1]", options: ["Cultural Event[cite: 1]", "Political / Military Event[cite: 1]", "Natural Disaster[cite: 1]"] },
+                            { event: "1846-1908: Dutch Military Campaigns in Bali[cite: 1]", correct: "Political / Military Event[cite: 1]", options: ["Cultural Event[cite: 1]", "Political / Military Event[cite: 1]", "Natural Disaster[cite: 1]"] }
+                        ]
+                    },
+                    {
+                        id: "guided_act3",
+                        title: "Activity 2.3: Historical Cause & Effect Detective[cite: 1]",
+                        type: "cause_effect",
+                        instruction: "Match each historical CAUSE in Bali's timeline to its direct EFFECT[cite: 1].",
+                        pairs: [
+                            { cause: "Collapse of Majapahit Empire in Java (16th Century)[cite: 1]", effect: "Royalty, priests, and artists fled to Bali, fostering independent kingdoms & rich arts[cite: 1]" },
+                            { cause: "Volcanic Eruption of Mount Agung in 1963[cite: 1]", effect: "Destroyed surrounding farmland & led to economic hardship and landscape changes[cite: 1]" },
+                            { cause: "Indonesia's War of Independence ending in 1949[cite: 1]", effect: "Bali officially joined the newly formed Republic of Indonesia as a province[cite: 1]" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "sec_independent",
+                badge: "Section 3 • Independent Learning (10 mins)",
+                title: "Cultural Postcard Creator[cite: 1]",
+                description: "Design a virtual postcard from Bali! Choose an iconic visual for the front and compose a message summarizing what you learned on the back[cite: 1].",
+                activities: [
+                    {
+                        id: "indep_act1",
+                        title: "Activity 3.1: Interactive Bali Postcard Studio[cite: 1]",
+                        type: "postcard_builder",
+                        instruction: "Select a visual cover for your postcard front, then write your short reflection message on the back[cite: 1].",
+                        covers: [
+                            { id: "c1", title: "Ulun Danu Beratan Temple[cite: 1]", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80", tag: "Temple Architecture[cite: 1]" },
+                            { id: "c2", title: "Tegallalang Rice Terraces[cite: 1]", image: "https://images.unsplash.com/photo-1511884642898-4c92249e20b6?auto=format&fit=crop&w=800&q=80", tag: "Subak Landscape[cite: 1]" },
+                            { id: "c3", title: "Traditional Kecak & Barong Performance[cite: 1]", image: "https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=800&q=80", tag: "Balinese Dance[cite: 1]" }
+                        ],
+                        prompts: [
+                            "Dear Family, Today in HSIE I learned that Bali's history began with Austronesians in 2000 BCE...[cite: 1]",
+                            "Greetings from Bali! I was amazed to discover how Hinduism arrived in the 1st-5th Century and shaped Bali's culture...[cite: 1]",
+                            "Hello! Did you know Bali became part of the Majapahit Empire in 1343 CE, leaving a lasting heritage in arts and temples?[cite: 1]"
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "sec_exitticket",
+                badge: "Section 4 • Wrap Up & Exit Ticket (5 mins)",
+                title: "The Tree of Knowledge[cite: 1]",
+                description: "Contribute your reflection note to the class Tree of Knowledge! Choose where your leaf fits best: Roots (Foundations), Trunk (Key Events), or Canopy (Big Ideas & Questions)[cite: 1].",
+                activities: [
+                    {
+                        id: "exit_act1",
+                        title: "Activity 4.1: Interactive Tree of Knowledge Exit Ticket[cite: 1]",
+                        type: "knowledge_tree",
+                        instruction: "Compose your learning leaf and place it onto the Tree of Knowledge to exit today's lesson[cite: 1].",
+                        branches: [
+                            { name: "Roots (Foundational Facts)[cite: 1]", desc: "Austronesian arrival (2000 BCE), Hindu-Buddhist arrival[cite: 1]" },
+                            { name: "Trunk (Key Turning Points)[cite: 1]", desc: "Majapahit Empire (1343), Independence (1949)[cite: 1]" },
+                            { name: "Canopy & Leaves (Big Ideas & Questions)[cite: 1]", desc: "How Bali preserves unique traditions while being a global tourist destination[cite: 1]" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // GLOBAL APP STATE
+        let currentSectionIndex = 0;
+        let userScores = {};
+        let totalScore = 0;
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavTabs();
+            loadSection(0);
+        });
+
+        // RENDER NAV TABS
+        function renderNavTabs() {
+            const navContainer = document.getElementById('nav-tabs');
+            navContainer.innerHTML = '';
+
+            BALI_LESSON_DATA.forEach((sec, idx) => {
+                const isActive = idx === currentSectionIndex;
+                const button = document.createElement('button');
+                button.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all flex items-center gap-2 ${
+                    isActive 
+                    ? 'bg-amber-400 text-slate-950 shadow-lg transform scale-105 border border-amber-200' 
+                    : 'bg-black/30 text-amber-100 hover:bg-black/50'
+                }`;
+                button.onclick = () => switchSection(idx);
+                button.innerHTML = `<span>Module ${idx + 1}</span> <span class="opacity-75 font-normal">(${sec.badge.split('•')[1].trim()})</span>`;
+                navContainer.appendChild(button);
+            });
+        }
+
+        function switchSection(index) {
+            currentSectionIndex = index;
+            renderNavTabs();
+            loadSection(index);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // LOAD SECTION CONTENT
+        function loadSection(index) {
+            const section = BALI_LESSON_DATA[index];
+            
+            document.getElementById('section-badge').textContent = section.badge;
+            document.getElementById('section-title').textContent = section.title;
+            document.getElementById('section-description').textContent = section.description;
+            
+            updateSectionProgress();
+
+            const container = document.getElementById('activities-container');
+            container.innerHTML = '';
+
+            section.activities.forEach((act, actIdx) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 transition";
+                card.id = `act_card_${act.id}`;
+
+                let html = `
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <div>
+                            <span class="text-xs font-black text-amber-600 uppercase tracking-widest">Interactive Activity ${actIdx + 1}</span>
+                            <h3 class="text-xl sm:text-2xl font-serif font-bold text-slate-800">${act.title}</h3>
+                            <p class="text-slate-500 text-sm mt-0.5">${act.instruction}</p>
+                        </div>
+                        <div id="badge_${act.id}" class="hidden bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-black flex items-center gap-1 border border-emerald-300">
+                            <i class="fa-solid fa-circle-check"></i> Completed
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = html;
+
+                const contentDiv = document.createElement('div');
+                contentDiv.id = `content_${act.id}`;
+
+                if (act.type === 'map_quiz') {
+                    renderMapQuiz(contentDiv, act);
+                } else if (act.type === 'matching') {
+                    renderMatching(contentDiv, act);
+                } else if (act.type === 'brainstorm') {
+                    renderBrainstorm(contentDiv, act);
+                } else if (act.type === 'timeline_sort') {
+                    renderTimelineSort(contentDiv, act);
+                } else if (act.type === 'event_classifier') {
+                    renderClassifier(contentDiv, act);
+                } else if (act.type === 'cause_effect') {
+                    renderCauseEffect(contentDiv, act);
+                } else if (act.type === 'postcard_builder') {
+                    renderPostcardBuilder(contentDiv, act);
+                } else if (act.type === 'knowledge_tree') {
+                    renderKnowledgeTree(contentDiv, act);
+                }
+
+                card.appendChild(contentDiv);
+                container.appendChild(card);
+
+                if (userScores[act.id]) {
+                    markActivityCompleteUI(act.id);
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* ACTIVITY RENDERERS                                                         */
+        /* -------------------------------------------------------------------------- */
+
+        // 1. MAP QUIZ
+        function renderMapQuiz(container, act) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "space-y-6";
+
+            wrapper.innerHTML = `
+                <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200">
+                    <img src="${act.image}" class="w-full h-64 sm:h-80 object-cover">
+                    <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-amber-300 px-4 py-2 rounded-xl text-xs font-bold border border-amber-400/30">
+                        <i class="fa-solid fa-map-location-dot"></i> Map of Indonesia & Bali
+                    </div>
+                </div>
+                <div class="space-y-6" id="map_questions_${act.id}">
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+
+            const qBox = wrapper.querySelector(`#map_questions_${act.id}`);
+            act.questions.forEach((q, qIdx) => {
+                const item = document.createElement('div');
+                item.className = "bg-amber-50/50 p-5 rounded-2xl border border-amber-200/60 space-y-3";
+                item.innerHTML = `
+                    <p class="font-extrabold text-slate-800 text-base">Question ${qIdx + 1}: ${q.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="opts_map_${act.id}_${qIdx}">
+                        ${q.options.map(opt => `
+                            <button onclick="checkMapAns('${act.id}', ${qIdx}, '${opt}', '${q.answer}')" class="text-left text-xs bg-white hover:bg-amber-100 border-2 border-slate-200 px-4 py-3 rounded-xl font-bold transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="fact_map_${act.id}_${qIdx}" class="text-xs text-amber-900 bg-amber-100 p-3 rounded-xl border border-amber-300 hidden italic">💡 ${q.fact}</p>
+                `;
+                qBox.appendChild(item);
+            });
+        }
+
+        function checkMapAns(actId, qIdx, selected, correct) {
+            const container = document.getElementById(`opts_map_${actId}_${qIdx}`);
+            const fact = document.getElementById(`fact_map_${actId}_${qIdx}`);
+            if (fact) fact.classList.remove('hidden');
+
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => {
+                if (btn.textContent.trim() === correct) {
+                    btn.className = "text-left text-xs bg-emerald-600 border-2 border-emerald-600 text-white px-4 py-3 rounded-xl font-black pointer-events-none";
+                } else {
+                    btn.className = "text-left text-xs bg-slate-100 text-slate-400 border-2 border-slate-200 px-4 py-3 rounded-xl pointer-events-none";
+                }
+            });
+
+            const act = findActivity(actId);
+            let answered = 0;
+            act.questions.forEach((_, i) => {
+                const b = document.getElementById(`opts_map_${actId}_${i}`);
+                if (b && b.querySelector('.bg-emerald-600')) answered++;
+            });
+
+            if (answered === act.questions.length) {
+                markActivityComplete(actId, 15);
+            }
+        }
+
+        // 2. MATCHING ACTIVITY
+        function renderMatching(container, act) {
+            let selectedTerm = null;
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-1 md:grid-cols-2 gap-8";
+
+            const termsCol = document.createElement('div');
+            termsCol.className = "space-y-3";
+            termsCol.innerHTML = `<h4 class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Balinese Cultural Terms</h4>`;
+
+            const cardsCol = document.createElement('div');
+            cardsCol.className = "grid grid-cols-2 gap-4";
+            cardsCol.innerHTML = `<h4 class="col-span-2 text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Cultural Images</h4>`;
+
+            const shuffledPairs = [...act.pairs].sort(() => Math.random() - 0.5);
+
+            act.pairs.forEach(pair => {
+                const termBtn = document.createElement('button');
+                termBtn.id = `term_${act.id}_${pair.id}`;
+                termBtn.className = "w-full bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 text-slate-800 font-extrabold p-4 rounded-2xl text-left transition flex justify-between items-center";
+                termBtn.innerHTML = `
+                    <div>
+                        <span class="block text-base text-amber-900">${pair.term}</span>
+                        <span class="text-xs text-slate-500 font-normal">${pair.english}</span>
+                    </div>
+                    <i class="fa-solid fa-hand-pointer text-slate-300"></i>
+                `;
+                termBtn.onclick = () => {
+                    document.querySelectorAll(`[id^='term_${act.id}_']`).forEach(b => b.classList.remove('border-amber-500', 'bg-amber-100'));
+                    termBtn.classList.add('border-amber-500', 'bg-amber-100');
+                    selectedTerm = pair.id;
+                };
+                termsCol.appendChild(termBtn);
+            });
+
+            shuffledPairs.forEach(pair => {
+                const imgCard = document.createElement('div');
+                imgCard.id = `imgcard_${act.id}_${pair.id}`;
+                imgCard.className = "border-2 border-slate-200 rounded-2xl overflow-hidden p-2 bg-slate-50 cursor-pointer hover:border-teal-500 transition text-center";
+                imgCard.innerHTML = `
+                    <img src="${pair.image}" class="w-full h-28 object-cover rounded-xl mb-2">
+                    <span id="target_label_${act.id}_${pair.id}" class="text-xs font-bold text-slate-400">Select term left, then click image</span>
+                `;
+                imgCard.onclick = () => {
+                    if (!selectedTerm) {
+                        alert("Select a cultural term on the left first!");
+                        return;
+                    }
+                    if (selectedTerm === pair.id) {
+                        imgCard.className = "border-2 border-emerald-500 rounded-2xl overflow-hidden p-2 bg-emerald-50 text-center";
+                        document.getElementById(`target_label_${act.id}_${pair.id}`).innerHTML = `<span class="text-emerald-800 font-black">✓ ${pair.term}</span>`;
+                        
+                        const termBtn = document.getElementById(`term_${act.id}_${selectedTerm}`);
+                        termBtn.className = "w-full bg-emerald-100 border-2 border-emerald-500 text-emerald-900 font-bold p-4 rounded-2xl text-left pointer-events-none opacity-60";
+                        selectedTerm = null;
+
+                        checkMatchingComplete(act);
+                    } else {
+                        imgCard.classList.add('animate-bounce');
+                        setTimeout(() => imgCard.classList.remove('animate-bounce'), 800);
+                    }
+                };
+                cardsCol.appendChild(imgCard);
+            });
+
+            grid.appendChild(termsCol);
+            grid.appendChild(cardsCol);
+            container.appendChild(grid);
+        }
+
+        function checkMatchingComplete(act) {
+            const completed = containerHasAllCompleted(`[id^='target_label_${act.id}_']`, '✓');
+            if (completed) {
+                markActivityComplete(act.id, 15);
+            }
+        }
+
+        // 3. BRAINSTORM PRIOR KNOWLEDGE
+        function renderBrainstorm(container, act) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "space-y-4 max-w-2xl mx-auto text-center";
+
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+
+            let selectedCount = 0;
+
+            act.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "bg-slate-50 hover:bg-amber-100 border-2 border-slate-200 text-slate-800 font-bold p-4 rounded-2xl transition text-left flex justify-between items-center";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <span class="text-xs bg-amber-200 text-amber-900 font-extrabold px-2.5 py-1 rounded-full">${opt.category}</span>
+                `;
+                btn.onclick = () => {
+                    btn.className = "bg-teal-600 border-2 border-teal-600 text-white font-bold p-4 rounded-2xl transition text-left flex justify-between items-center shadow-md";
+                    btn.disabled = true;
+                    selectedCount++;
+                    if (selectedCount >= 3) {
+                        markActivityComplete(act.id, 10);
+                    }
+                };
+                optionsGrid.appendChild(btn);
+            });
+
+            wrapper.appendChild(optionsGrid);
+            container.appendChild(wrapper);
+        }
+
+        // 4. TIMELINE SORT
+        function renderTimelineSort(container, act) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "space-y-6";
+
+            let currentStep = 0;
+            const eventsShuffled = [...act.events].sort(() => Math.random() - 0.5);
+
+            wrapper.innerHTML = `
+                <!-- Horizontal Timeline Progress Visual -->
+                <div class="bg-amber-100/60 p-6 rounded-3xl border border-amber-300 space-y-4">
+                    <div class="flex justify-between items-center text-xs font-black text-amber-900 border-b border-amber-300 pb-2">
+                        <span>2000 BCE (Austronesians Arrival)[cite: 1]</span>
+                        <span>CHRONOLOGICAL TIMELINE[cite: 1]</span>
+                        <span>Present Day[cite: 1]</span>
+                    </div>
+                    <div id="timeline_track_${act.id}" class="min-h-[100px] flex overflow-x-auto gap-3 items-center py-2">
+                        <p class="text-xs text-amber-800 italic mx-auto">Click the events below in exact chronological order to build the timeline!</p>
+                    </div>
+                </div>
+
+                <!-- Event Cards Pool -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="event_pool_${act.id}">
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+
+            const pool = wrapper.querySelector(`#event_pool_${act.id}`);
+            const track = wrapper.querySelector(`#timeline_track_${act.id}`);
+
+            eventsShuffled.forEach((ev) => {
+                const btn = document.createElement('button');
+                btn.id = `ev_btn_${act.id}_${ev.year.replace(/[^a-zA-Z0-9]/g, '')}`;
+                btn.className = "bg-white hover:bg-amber-50 border-2 border-slate-200 p-4 rounded-2xl text-left shadow-sm transition space-y-1";
+                btn.innerHTML = `
+                    <span class="text-xs font-black text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full inline-block">${ev.year}</span>
+                    <h5 class="font-extrabold text-slate-800 text-sm">${ev.title}</h5>
+                    <p class="text-xs text-slate-500 leading-tight">${ev.desc}</p>
+                `;
+                btn.onclick = () => {
+                    const targetYear = act.events[currentStep].year;
+                    if (ev.year === targetYear) {
+                        // Correct next event in sequence!
+                        if (currentStep === 0) track.innerHTML = ''; // clear intro placeholder
+
+                        const node = document.createElement('div');
+                        node.className = "flex-none bg-teal-800 text-white p-3 rounded-2xl w-48 text-xs space-y-1 border-2 border-amber-400 shadow-md animate-fade-in";
+                        node.innerHTML = `
+                            <span class="font-black text-amber-300">${ev.year}</span>
+                            <p class="font-bold">${ev.title}</p>
+                        `;
+                        track.appendChild(node);
+
+                        btn.className = "bg-slate-100 border-2 border-slate-200 p-4 rounded-2xl text-left opacity-30 pointer-events-none";
+                        currentStep++;
+
+                        if (currentStep === act.events.length) {
+                            markActivityComplete(act.id, 25);
+                        }
+                    } else {
+                        btn.classList.add('animate-bounce');
+                        setTimeout(() => btn.classList.remove('animate-bounce'), 800);
+                    }
+                };
+                pool.appendChild(btn);
+            });
+        }
+
+        // 5. EVENT CLASSIFIER
+        function renderClassifier(container, act) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "space-y-6 max-w-3xl mx-auto";
+
+            act.questions.forEach((q, idx) => {
+                const row = document.createElement('div');
+                row.className = "bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3";
+                row.innerHTML = `
+                    <p class="font-bold text-slate-800 text-sm">${q.event}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="opts_cls_${act.id}_${idx}">
+                        ${q.options.map(opt => `
+                            <button onclick="checkClassify('${act.id}', ${idx}, '${opt}', '${q.correct}')" class="text-xs bg-white hover:bg-amber-100 border-2 border-slate-200 px-3 py-2.5 rounded-xl font-extrabold text-slate-700 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                wrapper.appendChild(row);
+            });
+
+            container.appendChild(wrapper);
+        }
+
+        function checkClassify(actId, idx, selected, correct) {
+            const box = document.getElementById(`opts_cls_${actId}_${idx}`);
+            const buttons = box.querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                if (btn.textContent.trim() === correct) {
+                    btn.className = "text-xs bg-emerald-600 border-2 border-emerald-600 text-white px-3 py-2.5 rounded-xl font-black pointer-events-none";
+                } else if (btn.textContent.trim() === selected) {
+                    btn.className = "text-xs bg-red-500 border-2 border-red-500 text-white px-3 py-2.5 rounded-xl font-black pointer-events-none";
+                } else {
+                    btn.className = "text-xs bg-slate-100 text-slate-300 border-2 border-slate-200 px-3 py-2.5 rounded-xl pointer-events-none";
+                }
+            });
+
+            const act = findActivity(actId);
+            let answered = 0;
+            act.questions.forEach((_, i) => {
+                const b = document.getElementById(`opts_cls_${actId}_${i}`);
+                if (b && b.querySelector('.bg-emerald-600')) answered++;
+            });
+
+            if (answered === act.questions.length) {
+                markActivityComplete(actId, 15);
+            }
+        }
+
+        // 6. CAUSE & EFFECT
+        function renderCauseEffect(container, act) {
+            const grid = document.createElement('div');
+            grid.className = "space-y-4 max-w-3xl mx-auto";
+
+            act.pairs.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-amber-50/60 p-5 rounded-2xl border border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-center";
+                card.innerHTML = `
+                    <div class="bg-white p-4 rounded-xl border border-amber-200">
+                        <span class="text-xs font-black text-amber-700 uppercase tracking-wider block mb-1">Historical Cause</span>
+                        <p class="text-xs font-bold text-slate-800">${p.cause}</p>
+                    </div>
+                    <div class="bg-teal-900 text-white p-4 rounded-xl border border-teal-800">
+                        <span class="text-xs font-black text-amber-300 uppercase tracking-wider block mb-1">Direct Effect</span>
+                        <p class="text-xs font-semibold">${p.effect}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            container.appendChild(grid);
+
+            const completeBtn = document.createElement('div');
+            completeBtn.className = "mt-6 text-center";
+            completeBtn.innerHTML = `
+                <button onclick="markActivityComplete('${act.id}', 15)" class="bg-teal-700 hover:bg-teal-800 text-white font-extrabold px-6 py-3 rounded-2xl shadow transition">
+                    <i class="fa-solid fa-check-double"></i> I Understand the Cause & Effect Links (+15 pts)
+                </button>
+            `;
+            container.appendChild(completeBtn);
+        }
+
+        // 7. POSTCARD BUILDER
+        function renderPostcardBuilder(container, act) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "grid grid-cols-1 lg:grid-cols-2 gap-8";
+
+            let chosenCover = act.covers[0];
+
+            wrapper.innerHTML = `
+                <!-- Postcard Controls -->
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-700 mb-2">Step 1: Choose Cover Image (Front)</h4>
+                        <div class="grid grid-cols-3 gap-2" id="postcard_covers_${act.id}">
+                            ${act.covers.map((c, i) => `
+                                <div onclick="selectPostcardCover('${act.id}', ${i})" class="cursor-pointer border-2 ${i === 0 ? 'border-amber-500 ring-2 ring-amber-300' : 'border-slate-200'} rounded-xl overflow-hidden bg-white p-1 transition" id="cover_opt_${act.id}_${i}">
+                                    <img src="${c.image}" class="w-full h-20 object-cover rounded-lg">
+                                    <span class="text-[10px] font-bold text-center block mt-1 text-slate-700 truncate">${c.title}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-700 mb-2">Step 2: Choose or Write Reflection Message (Back)</h4>
+                        <div class="space-y-2 mb-3">
+                            ${act.prompts.map((p, i) => `
+                                <button onclick="setPostcardText('${act.id}', '${p.replace(/'/g, "\\'")}')" class="text-left text-xs bg-slate-50 hover:bg-amber-50 border border-slate-200 p-2.5 rounded-xl font-medium text-slate-700 w-full transition">
+                                    💬 "${p.substring(0, 75)}..."
+                                </button>
+                            `).join('')}
+                        </div>
+                        <textarea id="postcard_input_${act.id}" oninput="updatePostcardLive('${act.id}')" rows="4" class="w-full border-2 border-amber-300 rounded-2xl p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans" placeholder="Write your own custom postcard message here..."></textarea>
+                    </div>
+
+                    <button onclick="finishPostcard('${act.id}')" class="w-full bg-gradient-to-r from-amber-500 to-red-600 hover:from-amber-600 hover:to-red-700 text-white font-extrabold py-3.5 rounded-2xl shadow-lg transition">
+                        <i class="fa-solid fa-paper-plane"></i> Finalize & Send Postcard
+                    </button>
+                </div>
+
+                <!-- Postcard Live Preview -->
+                <div class="bg-amber-100/50 p-6 rounded-3xl border border-amber-300 flex flex-col justify-center">
+                    <h4 class="text-center font-serif font-extrabold text-amber-900 mb-4 text-sm tracking-widest uppercase">Postcard Preview</h4>
+                    <div class="bg-white rounded-2xl shadow-xl border border-slate-300 overflow-hidden transform rotate-1 transition" id="postcard_card_${act.id}">
+                        <div class="h-48 relative">
+                            <img id="pc_preview_img_${act.id}" src="${act.covers[0].image}" class="w-full h-full object-cover">
+                            <span id="pc_preview_tag_${act.id}" class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-amber-300 text-[10px] font-bold px-3 py-1 rounded-full border border-amber-400/30">${act.covers[0].tag}</span>
+                        </div>
+                        <div class="p-5 grid grid-cols-2 gap-4 border-t border-slate-200 bg-amber-50/30">
+                            <div class="border-r border-slate-200 pr-3">
+                                <p id="pc_preview_msg_${act.id}" class="text-xs italic text-slate-700 leading-relaxed font-serif">Select or type a reflection message to complete your postcard...</p>
+                            </div>
+                            <div class="flex flex-col justify-between pl-2">
+                                <div class="w-10 h-12 border-2 border-dashed border-red-400 rounded bg-red-50 flex items-center justify-center text-[10px] text-red-500 font-bold ml-auto">
+                                    BALI STAMP
+                                </div>
+                                <div class="text-[10px] text-slate-400 font-mono space-y-1">
+                                    <p class="border-b">To: Grade 6 HSIE Class</p>
+                                    <p class="border-b">Location: NSW Australia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+        }
+
+        function selectPostcardCover(actId, coverIdx) {
+            const act = findActivity(actId);
+            const cover = act.covers[coverIdx];
+
+            document.getElementById(`pc_preview_img_${actId}`).src = cover.image;
+            document.getElementById(`pc_preview_tag_${actId}`).textContent = cover.tag;
+
+            act.covers.forEach((_, i) => {
+                const el = document.getElementById(`cover_opt_${actId}_${i}`);
+                if (i === coverIdx) {
+                    el.className = "cursor-pointer border-2 border-amber-500 ring-2 ring-amber-300 rounded-xl overflow-hidden bg-white p-1 transition";
+                } else {
+                    el.className = "cursor-pointer border-2 border-slate-200 rounded-xl overflow-hidden bg-white p-1 transition";
+                }
+            });
+        }
+
+        function setPostcardText(actId, text) {
+            document.getElementById(`postcard_input_${actId}`).value = text;
+            document.getElementById(`pc_preview_msg_${actId}`).textContent = text;
+        }
+
+        function updatePostcardLive(actId) {
+            const text = document.getElementById(`postcard_input_${actId}`).value;
+            document.getElementById(`pc_preview_msg_${actId}`).textContent = text || "Select or type a reflection message to complete your postcard...";
+        }
+
+        function finishPostcard(actId) {
+            const text = document.getElementById(`postcard_input_${actId}`).value;
+            if (!text || text.length < 10) {
+                alert("Please write a short reflection message (at least 10 characters) on your postcard!");
+                return;
+            }
+            markActivityComplete(actId, 20);
+        }
+
+        // 8. KNOWLEDGE TREE EXIT TICKET
+        function renderKnowledgeTree(container, act) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "space-y-6 max-w-3xl mx-auto";
+
+            wrapper.innerHTML = `
+                <div class="tree-bg bg-emerald-950 p-8 rounded-3xl border-2 border-emerald-500 text-white text-center relative overflow-hidden shadow-2xl">
+                    <div class="max-w-md mx-auto space-y-3">
+                        <div class="text-5xl">🌳</div>
+                        <h4 class="font-serif font-extrabold text-amber-300 text-2xl">The Tree of Knowledge</h4>
+                        <p class="text-xs text-emerald-200">Attach your exit ticket leaf to record foundational knowledge (Roots), key turning points (Trunk), or big ideas/questions (Canopy)!</p>
+                    </div>
+
+                    <!-- Tree Leaf Drop Zones -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 text-left" id="tree_zones_${act.id}">
+                        ${act.branches.map((b, i) => `
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 space-y-2" id="tree_branch_${act.id}_${i}">
+                                <span class="text-xs font-black text-amber-300 block">${b.name}</span>
+                                <p class="text-[10px] text-emerald-100">${b.desc}</p>
+                                <div id="leaves_container_${act.id}_${i}" class="space-y-2 pt-2 min-h-[60px]">
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Leaf Input Form -->
+                <div class="bg-amber-50 p-6 rounded-3xl border border-amber-300 space-y-4">
+                    <h5 class="font-bold text-slate-800 text-sm">Create Your Exit Ticket Leaf</h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <select id="leaf_branch_${act.id}" class="bg-white border-2 border-amber-300 p-2.5 rounded-xl text-xs font-bold text-slate-800">
+                            <option value="0">Roots (Foundations)</option>
+                            <option value="1">Trunk (Key Events)</option>
+                            <option value="2">Canopy (Big Ideas / Questions)</option>
+                        </select>
+                        <input type="text" id="leaf_text_${act.id}" class="sm:col-span-2 border-2 border-amber-300 p-2.5 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Type what you learned or a question you still have...">
+                    </div>
+                    <button onclick="addLeafToTree('${act.id}')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 rounded-xl shadow transition">
+                        🍃 Place Leaf on Tree of Knowledge
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+        }
+
+        function addLeafToTree(actId) {
+            const branchIdx = document.getElementById(`leaf_branch_${actId}`).value;
+            const text = document.getElementById(`leaf_text_${actId}`).value;
+
+            if (!text || text.trim().length < 5) {
+                alert("Please enter a valid note or question for your leaf!");
+                return;
+            }
+
+            const targetContainer = document.getElementById(`leaves_container_${actId}_${branchIdx}`);
+            const leaf = document.createElement('div');
+            leaf.className = "bg-amber-300 text-amber-950 p-2.5 rounded-xl text-xs font-bold shadow-md border border-amber-400 flex items-start gap-2 animate-fade-in";
+            leaf.innerHTML = `<span>🍃</span> <span>${text}</span>`;
+            targetContainer.appendChild(leaf);
+
+            document.getElementById(`leaf_text_${actId}`).value = '';
+            markActivityComplete(actId, 20);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* SCORE & STATE MANAGEMENT                                                   */
+        /* -------------------------------------------------------------------------- */
+
+        function findActivity(actId) {
+            for (let s of BALI_LESSON_DATA) {
+                for (let a of s.activities) {
+                    if (a.id === actId) return a;
+                }
+            }
+            return null;
+        }
+
+        function markActivityComplete(actId, points) {
+            if (userScores[actId]) return;
+
+            userScores[actId] = points;
+            totalScore += points;
+            document.getElementById('global-score').textContent = totalScore;
+
+            markActivityCompleteUI(actId);
+            updateSectionProgress();
+
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.7 }
+            });
+
+            const curSec = BALI_LESSON_DATA[currentSectionIndex];
+            const allSecCompleted = curSec.activities.every(a => userScores[a.id]);
+
+            if (allSecCompleted) {
+                setTimeout(() => {
+                    showModal("Module Complete! 🌺", `Outstanding work! You completed all activities in ${curSec.title}!`);
+                }, 500);
+            }
+        }
+
+        function markActivityCompleteUI(actId) {
+            const badge = document.getElementById(`badge_${actId}`);
+            if (badge) badge.classList.remove('hidden');
+
+            const card = document.getElementById(`act_card_${actId}`);
+            if (card) card.classList.add('border-emerald-300', 'bg-emerald-50/20');
+        }
+
+        function updateSectionProgress() {
+            const curSec = BALI_LESSON_DATA[currentSectionIndex];
+            let completedCount = 0;
+
+            curSec.activities.forEach(a => {
+                if (userScores[a.id]) completedCount++;
+            });
+
+            const percent = Math.round((completedCount / curSec.activities.length) * 100);
+            document.getElementById('section-progress-bar').style.width = `${percent}%`;
+            document.getElementById('section-progress-text').textContent = `${completedCount}/${curSec.activities.length} Activities`;
+        }
+
+        function containerHasAllCompleted(selector, symbol) {
+            const elements = document.querySelectorAll(selector);
+            if (elements.length === 0) return false;
+            return Array.from(elements).every(el => el.textContent.includes(symbol));
+        }
+
+        function showModal(title, msg) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = msg;
+
+            const backdrop = document.getElementById('modal-backdrop');
+            const box = document.getElementById('modal-box');
+
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            const box = document.getElementById('modal-box');
+
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 200);
+        }
+
+        function resetAllProgress() {
+            if (confirm("Reset all lesson progress and explorer score?")) {
+                userScores = {};
+                totalScore = 0;
+                document.getElementById('global-score').textContent = 0;
+                loadSection(currentSectionIndex);
+            }
+        }
+    </script>
+</body>
+</html>
